@@ -10,7 +10,7 @@ There are some scripts written in Python for cross-platform use, but it has neve
 ## 💻 Usage
 Clone the repository with the following command:
 ```
-`git clone https://github.com/botus99/.my-scripts.git`
+git clone https://github.com/botus99/.my-scripts.git
 ```
 Most scripts are meant to be run within the current working directory (notable exceptions: retro bios and shader download scripts). You can link these to your somewhere in your $PATH to enable executing them as any other terminal application. Or, you can just copy/paste them as needed. You do you. 🙂 There is at least one script (gaming/update-wads.sh) that sources other scripts in this repo. I recommend cloning this repo in your $HOME directory (for instance, /home/your-username/.my-scripts) to make sure things work as intended. Of course, you can always modify the scripts for your own workflow. Go for it! 🤘
 
