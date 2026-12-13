@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Function to recursively create zip files from bin files
+# Function to recursively create 7zip archives from z64 files
 function create_zip_recursive {
     local folder="$1"
 
