@@ -137,7 +137,7 @@ tasks=(
  "Deb-Get|$CYAN|$HOME/.local/bin/update-deb-get"
  "Pacstall|$CYAN|pacstall -Up"
  "Flatpak|$CYAN|flatpak update -y"
- "AppImages|$CYAN|gearlever --update --all -y"
+ "AppImages|$CYAN|flatpak run it.mijorus.gearlever --update --all -y"
  "Python|$CYAN|pipx upgrade-all"
  "Cargo|$CYAN|cargo-install-update install-update --all"
  "TLDR|$CYAN|tldr -u"
