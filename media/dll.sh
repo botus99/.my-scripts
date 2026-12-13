@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-#
-# download later
-# sometimes you have a download link, but your network is already busy with something else
-# enter the link, enter when to download, let the script do the rest
-
+# ===========================================================================
+# name:        dll.sh
+# author:      botus99
+# updated    : 2026-12-13
+# description: sometimes you have a download link... 
+#              but your network is already busy with something else!
+#              enter the link, enter when to download, then download later
+#              downloads logged in ~/.local/share/dll/dll.log
+# ===========================================================================
 
 # strict mode
 set -euo pipefail
@@ -11,9 +15,9 @@ set -euo pipefail
 # if the user presses Ctrl+C, exit cleanly.
 trap 'echo -e "\nCancelled."; exit 1' INT
 
-########################################
+# ---------------------------------------------
 # colors
-########################################
+# ---------------------------------------------
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -38,9 +42,9 @@ success() {
     echo -e "${GREEN}[SUCCESS]${RESET} $*"
 }
 
-########################################
+# ---------------------------------------------
 # logging
-########################################
+# ---------------------------------------------
 
 LOG_DIR="$HOME/.local/share/dll"
 LOG_FILE="$LOG_DIR/dll.log"
@@ -51,9 +55,9 @@ log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') | $*" >> "$LOG_FILE"
 }
 
-########################################
+# ---------------------------------------------
 # help / usage
-########################################
+# ---------------------------------------------
 
 usage() {
     echo -e "${GREEN}dll${RESET}"
@@ -87,9 +91,9 @@ usage() {
     echo -e "    ${GREEN}dll${RESET} ${CYAN}-u${RESET} ${BLUE}https://youtube.com/watch?v=abc${RESET} ${CYAN}-t${RESET} 30m ${CYAN}--daemon${RESET}"
 }
 
-########################################
+# ---------------------------------------------
 # dependencies
-########################################
+# ---------------------------------------------
 
 check_dependencies() {
     if ! command -v aria2c >/dev/null 2>&1; then
@@ -103,9 +107,9 @@ check_dependencies() {
     fi
 }
 
-########################################
+# ---------------------------------------------
 # detect date
-########################################
+# ---------------------------------------------
 
 detect_date_variant() {
     if date --version >/dev/null 2>&1; then
@@ -115,17 +119,17 @@ detect_date_variant() {
     fi
 }
 
-########################################
+# ---------------------------------------------
 # detect youtube
-########################################
+# ---------------------------------------------
 
 is_youtube() {
     [[ "$1" =~ youtube\.com|youtu\.be|invidious\.nerdvpn\.de|inv\.nadeko\.net|yewtu\.be ]]
 }
 
-########################################
+# ---------------------------------------------
 # convert HH:MM to seconds from now
-########################################
+# ---------------------------------------------
 
 absolute_time_to_seconds() {
     local input="$1"
@@ -149,9 +153,9 @@ absolute_time_to_seconds() {
     echo "$diff"
 }
 
-########################################
+# ---------------------------------------------
 # convert relative time to seconds
-########################################
+# ---------------------------------------------
 
 relative_time_to_seconds() {
     local input="$1"
@@ -171,9 +175,9 @@ relative_time_to_seconds() {
     fi
 }
 
-########################################
+# ---------------------------------------------
 # determine delay from user input
-########################################
+# ---------------------------------------------
 
 calculate_delay() {
     local input="$1"
@@ -190,9 +194,9 @@ calculate_delay() {
     fi
 }
 
-########################################
+# ---------------------------------------------
 # countdown timer
-########################################
+# ---------------------------------------------
 
 countdown() {
     local seconds="$1"
@@ -208,9 +212,9 @@ countdown() {
     echo
 }
 
-########################################
+# ---------------------------------------------
 # download with aria2 or yt-dlp
-########################################
+# ---------------------------------------------
 
 download_file() {
     local url="$1"
@@ -244,9 +248,9 @@ download_file() {
     log "Download finished: $url"
 }
 
-########################################
+# ---------------------------------------------
 # parse cli arguments
-########################################
+# ---------------------------------------------
 
 download_link=""
 download_time=""
@@ -277,9 +281,9 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-########################################
+# ---------------------------------------------
 # prompts
-########################################
+# ---------------------------------------------
 
 if [[ -z "$download_link" ]]; then
     read -r -p "Enter download link: " download_link
@@ -289,9 +293,9 @@ if [[ -z "$download_time" ]]; then
     read -r -p "Enter when to download (HH:MM, 10m, 2h, etc): " download_time
 fi
 
-########################################
+# ---------------------------------------------
 # main program
-########################################
+# ---------------------------------------------
 
 check_dependencies
 detect_date_variant
@@ -301,9 +305,9 @@ delay_seconds=$(calculate_delay "$download_time")
 info "Download scheduled in $delay_seconds seconds."
 log "Scheduled download: $download_link in $delay_seconds seconds"
 
-########################################
+# ---------------------------------------------
 # daemon mode
-########################################
+# ---------------------------------------------
 
 if $daemon_mode; then
     info "Running in daemon mode."
