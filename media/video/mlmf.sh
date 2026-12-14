@@ -62,7 +62,7 @@ fi
 # Step 1: Use the 'find' command to locate media files in the directory.
 find "$MEDIA_DIR" -type f \( -name "*.mkv" -o -name "*.mp4" -o -name "*.mpg" -o -name "*.mpeg" -o -name "*.avi" -o -name "*.mov" -o -name "*.flv" -o -name "*.mp3" -o -name "*.aac" -o -name "*.flac" -o -name "*.ogg" -o -name "*.opus" -o -name "*.webm" \) -printf '%P\n' | \
     # Step 2: Pipe the output of 'find' to 'fzf'.
-    fzf --layout=reverse --exact --prompt=" " --no-sort --margin=1% --gap=1 --multi --color="$COLOR_OPTS" --border --border=bold --border=rounded --border-label=" $LABEL " --highlight-line --pointer " " | \
+    fzf --layout=reverse --exact --prompt=" " --margin=1% --gap=1 --multi --color="$COLOR_OPTS" --border --border=bold --border=rounded --border-label=" $LABEL " --highlight-line --pointer " " | \
     # Step 3: Pass the selected file(s) to 'xargs', which executes the 'mpv' command for each selection.
     xargs -r -d '\n' -I {} mpv --ontop --ontop-level=system --fullscreen "$MEDIA_DIR{}"
     # alternate media player launchers to swap out if desired
