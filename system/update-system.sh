@@ -2,7 +2,7 @@
 # =========================================================================== #
 # Name:        update-system.sh
 # Author:      botus99
-# Updated:     2026-05-05
+# Updated:     2026-12-26
 # Description: over-engineered debian-based system updater
 #              skip a package manager with --skip flag
 #              log to '~/.local/share/system-updates/'
@@ -12,7 +12,7 @@ set -o pipefail
 shopt -s nullglob
 
 # =========================================================================== #
-#                                   COLORS                                    #
+# colors
 # =========================================================================== #
 RED="\033[1;31m"
 GREEN="\033[1;32m"
@@ -23,7 +23,7 @@ CYAN="\033[1;36m"
 RESET="\033[0m"
 
 # =========================================================================== #
-#                                   LOGGING                                   #
+# logging
 # =========================================================================== #
 LOG_DIR="$HOME/.local/share/system-updates"
 mkdir -p "$LOG_DIR"
@@ -53,7 +53,7 @@ prune_logs() {
 prune_logs
 
 # =========================================================================== #
-#                                   HEADERS                                   #
+# headers
 # =========================================================================== #
 banner() {
     local NAME="$1"
@@ -76,25 +76,48 @@ banner() {
 }
 
 # =========================================================================== #
-#                              CASE-INSENSITIVITY                             #
+# case insensitivity
 # =========================================================================== #
 normalize() {
     printf '%s' "$1" | tr '[:upper:]' '[:lower:]'
 }
 
+# ---------------------------------------------
+# help / usage
+# ---------------------------------------------
+usage() {
+    echo -e "${GREEN}update-system.sh${RESET}"
+    echo -e "${YELLOW}---${RESET}"
+    echo -e "    An over-engineered Debian (or Debian-based) system updater that runs" 
+    echo -e "    a sequence of updates (Nala, Flatpak, Pipx, etc.) and logs the output"
+    echo
+
+    echo -e "${YELLOW}Options:${RESET}"
+    echo -e "    ${CYAN}--skip${RESET} <package manager>      Choose updates to forego"
+    echo -e "    ${CYAN}-h, --help${RESET}                    Show this help message"
+    echo
+
+    echo -e "${YELLOW}Example:${RESET}"
+    echo -e "    ${GREEN}update-system.sh${RESET} ${CYAN}--skip${RESET} ${BLUE}cargo${RESET} ${BLUE}python${RESET}"
+}
+
 # =========================================================================== #
-#                                 SKIP FLAGS                                  #
+# skip flags & argument parsing
 # =========================================================================== #
-skip_terms=()
+arguments=()
 while [[ $# -gt 0 ]]; do
        case "$1" in
+           -h|--help)
+               usage
+               exit 0
+               ;;
            --skip)
                shift
                if [[ -z "$1" || "$1" == --* ]]; then
                    echo -e "${RED}Error: --skip requires an argument${RESET}"
                    return 1
                fi
-               skip_terms+=("$(normalize "$1")")
+               arguments+=("$(normalize "$1")")
                ;;
            *)
                echo -e "${YELLOW}Unknown option: $1${RESET}"
@@ -104,7 +127,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # =========================================================================== #
-#                               KEEP SUDO ALIVE                               #
+# keep sudo alive
 # =========================================================================== #
 # ask once upfront
 sudo -v || exit 1
@@ -122,15 +145,15 @@ SUDO_PID=$!
 trap 'kill $SUDO_PID 2>/dev/null || true' EXIT
 
 # =========================================================================== #
-#                                  COUNTERS                                   #
+# counters
 # =========================================================================== #
 success_count=0
 failure_count=0
 skipped_count=0
 
 # =========================================================================== #
-#                          ORDERED STRUCTURED TUPLES                          #
-#                            "LABEL|COLOR|COMMAND"                            #
+# ordered structured tuples
+# `label|color|command`
 # =========================================================================== #
 tasks=(
  "Debian|$CYAN|sudo nala upgrade -y"
@@ -144,7 +167,7 @@ tasks=(
  "TGPT|$CYAN|sudo tgpt -u"
  "Doom WADs|$CYAN|$HOME/.local/bin/update-wads"
  "Shaders|$CYAN|$HOME/.local/bin/update-shaders"
- "Portainer|$CYAN|$HOME/update-portainer.sh"
+ "Portainer|$CYAN|$HOME/Documents/GitHub/.my-scripts/system/update-portainer.sh"
  "Docker containers|$CYAN|$HOME/update-docker-containers.sh"
  "Cleanup|$CYAN|sudo nala autoremove && sudo nala clean"
 )
@@ -152,7 +175,7 @@ tasks=(
 log "  :: update run started --------"
 
 # =========================================================================== #
-#                              EXECUTE IN ORDER                               #
+# execute in order
 # =========================================================================== #
 for task in "${tasks[@]}"; do
     IFS='|' read -r LABEL COLOR COMMAND <<< "$task"
@@ -160,7 +183,7 @@ for task in "${tasks[@]}"; do
     should_skip=false
 
 # skip check
-for term in "${skip_terms[@]}"; do
+for term in "${arguments[@]}"; do
     if [[ "$label_lc" == *"$term"* ]]; then
         should_skip=true
         break
@@ -185,7 +208,7 @@ if $should_skip; then
 fi
 
 # =========================================================================== #
-#                                PRINT BANNERS                                #
+# print banners
 # =========================================================================== #
 banner "$LABEL" "$COLOR"
 log "[START]: $LABEL"
@@ -194,7 +217,7 @@ log "[START]: $LABEL"
 bash -c "$COMMAND" 2>&1 | tee >(sed -E 's/\x1B\[[0-9;]*[mK]//g' >> "$LOG_FILE")
 
 # =========================================================================== #
-#                                FINAL CHECKS                                 #
+# final checks
 # =========================================================================== #
 CMD_STATUS=${PIPESTATUS[0]}
     if [[ $CMD_STATUS -eq 0 ]]; then
@@ -208,7 +231,7 @@ CMD_STATUS=${PIPESTATUS[0]}
 done
 
 # =========================================================================== #
-#                                FINAL SUMMARY                                #
+# final summary
 # =========================================================================== #
 log "  :: update run finished --------"
 log "[SUCCESS]: $success_count | [FAILURE]: $failure_count | [SKIPPED]: $skipped_count"
@@ -220,7 +243,7 @@ echo -e "${YELLOW}👋 SKIPPED: $skipped_count${RESET}"
 echo -e "📄 log file: $LOG_FILE"
 
 # =========================================================================== #
-#                                NOTIFICATION                                 #
+# notification
 # =========================================================================== #
 # bypass notification if no display is detected
 if command -v notify-send >/dev/null 2>&1 && [[ -n "$DISPLAY" ]]; then
