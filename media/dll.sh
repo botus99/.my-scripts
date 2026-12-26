@@ -9,16 +9,15 @@
 #              downloads logged in ~/.local/share/dll/dll.log
 # ===========================================================================
 
-# strict mode
+# exit on errors, undefined variables, and pipeline failures
 set -euo pipefail
 
-# if the user presses Ctrl+C, exit cleanly.
+# if the user presses ctrl+c, exit cleanly
 trap 'echo -e "\nCancelled."; exit 1' INT
 
 # ---------------------------------------------
 # colors
 # ---------------------------------------------
-
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -45,7 +44,6 @@ success() {
 # ---------------------------------------------
 # logging
 # ---------------------------------------------
-
 LOG_DIR="$HOME/.local/share/dll"
 LOG_FILE="$LOG_DIR/dll.log"
 
@@ -58,7 +56,6 @@ log() {
 # ---------------------------------------------
 # help / usage
 # ---------------------------------------------
-
 usage() {
     echo -e "${GREEN}dll${RESET}"
     echo -e "${YELLOW}---${RESET}"
@@ -94,7 +91,6 @@ usage() {
 # ---------------------------------------------
 # dependencies
 # ---------------------------------------------
-
 check_dependencies() {
     if ! command -v aria2c >/dev/null 2>&1; then
         error "aria2 is not installed."
@@ -110,7 +106,6 @@ check_dependencies() {
 # ---------------------------------------------
 # detect date
 # ---------------------------------------------
-
 detect_date_variant() {
     if date --version >/dev/null 2>&1; then
         DATE_TYPE="gnu"
@@ -122,15 +117,13 @@ detect_date_variant() {
 # ---------------------------------------------
 # detect youtube
 # ---------------------------------------------
-
 is_youtube() {
-    [[ "$1" =~ youtube\.com|youtu\.be|invidious\.nerdvpn\.de|inv\.nadeko\.net|yewtu\.be ]]
+    [[ "$1" =~ youtube\.com|youtu\.be|invidious\.nerdvpn\.de|invidious\.tiekoetter\.com|yt\.chocolatemoo53\.com|inv\.nadeko\.net|yewtu\.be ]]
 }
 
 # ---------------------------------------------
 # convert HH:MM to seconds from now
 # ---------------------------------------------
-
 absolute_time_to_seconds() {
     local input="$1"
     local current_epoch
@@ -156,7 +149,6 @@ absolute_time_to_seconds() {
 # ---------------------------------------------
 # convert relative time to seconds
 # ---------------------------------------------
-
 relative_time_to_seconds() {
     local input="$1"
 
@@ -178,7 +170,6 @@ relative_time_to_seconds() {
 # ---------------------------------------------
 # determine delay from user input
 # ---------------------------------------------
-
 calculate_delay() {
     local input="$1"
 
@@ -197,7 +188,6 @@ calculate_delay() {
 # ---------------------------------------------
 # countdown timer
 # ---------------------------------------------
-
 countdown() {
     local seconds="$1"
 
@@ -215,7 +205,6 @@ countdown() {
 # ---------------------------------------------
 # download with aria2 or yt-dlp
 # ---------------------------------------------
-
 download_file() {
     local url="$1"
 
@@ -251,7 +240,6 @@ download_file() {
 # ---------------------------------------------
 # parse cli arguments
 # ---------------------------------------------
-
 download_link=""
 download_time=""
 daemon_mode=false
@@ -284,7 +272,6 @@ done
 # ---------------------------------------------
 # prompts
 # ---------------------------------------------
-
 if [[ -z "$download_link" ]]; then
     read -r -p "Enter download link: " download_link
 fi
@@ -296,7 +283,6 @@ fi
 # ---------------------------------------------
 # main program
 # ---------------------------------------------
-
 check_dependencies
 detect_date_variant
 
@@ -308,7 +294,6 @@ log "Scheduled download: $download_link in $delay_seconds seconds"
 # ---------------------------------------------
 # daemon mode
 # ---------------------------------------------
-
 if $daemon_mode; then
     info "Running in daemon mode."
 
