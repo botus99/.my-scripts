@@ -2,7 +2,7 @@
 #=============================================================================#
 # name:        download-retro-bios.sh
 # author:      botus99
-# messed with: 2026-04-19
+# messed with: 2026-12-26
 # description: pick your desired retro gaming system, then the script downloads
 #              the needed bios files for emulating with retroarch, pcsx2, etc.
 #=============================================================================#
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 #=============================================================================#
-# config
+#                                   CONFIG                                    #
 #=============================================================================#
 RETROBIOS="https://github.com/Abdess/retrobios/raw/refs/heads/main/bios"
 RETROARCH_DIR="$HOME/.var/app/org.libretro.RetroArch/config/retroarch/system"
@@ -31,7 +31,7 @@ warn()  { echo -e "${YELLOW}[WARN]${RESET} $1"; }
 error() { echo -e "${RED}[ERROR]${RESET} $1"; exit 1; }
 
 #=============================================================================#
-# sanity checks
+#                               SANITY CHECKS                                 #
 #=============================================================================#
 log "Checking internet connectivity..."
 curl --silent --fail https://github.com >/dev/null \
@@ -44,7 +44,7 @@ done
 
 
 #=============================================================================#
-# helpers
+#                               HELPER FUNCS                                  #
 #=============================================================================#
 download() {
     local URL="$1"
@@ -56,7 +56,7 @@ download() {
 }
 
 #=============================================================================#
-# menu
+#                                   MENU                                      #
 #=============================================================================#
 show_menu() {
     echo
@@ -78,7 +78,7 @@ show_menu() {
 }
 
 #=============================================================================#
-# install logic
+#                               INSTALL LOGIC                                 #
 #=============================================================================#
 download_bios() {
     local console=$1
@@ -252,7 +252,7 @@ download_bios() {
 }
 
 #=============================================================================#
-# main
+#                                   MAIN                                      #
 #=============================================================================#
 
 main() {
