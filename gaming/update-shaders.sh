@@ -67,12 +67,12 @@ SCRIPT_DIR="$(resolve_script_dir)"
 main() {
     # define download script names (expected alongside the real script)
     local SHADER_SCRIPTS=(
-        "download-retroarch-glsl-shaders.sh"
-        "download-Mega_Bezel-shaders.sh"
-        "download-20th-Century-Cathode-shaders.sh"
-        "download-duimon-shaders.sh"
-        "download-RetroCrisis-shaders.sh"
-        "download-extra-duckstation-shaders.sh"
+        "shaders/download-retroarch-glsl-shaders.sh"
+        "shaders/download-Mega_Bezel-shaders.sh"
+        "shaders/download-20th-Century-Cathode-shaders.sh"
+        "shaders/download-duimon-shaders.sh"
+        "shaders/download-RetroCrisis-shaders.sh"
+        "shaders/download-extra-duckstation-shaders.sh"
     )
 
     local TOTAL=${#SHADER_SCRIPTS[@]}
