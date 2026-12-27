@@ -6,14 +6,13 @@
 # description: pick your desired retro gaming system, then the script downloads
 #              the needed bios files for emulating with retroarch, pcsx2, etc.
 #=============================================================================#
-
 # exit script if anything craps out
 set -euo pipefail
 
 #=============================================================================#
-#                                   CONFIG                                    #
+# config
 #=============================================================================#
-
+RETROBIOS="https://github.com/Abdess/retrobios/raw/refs/heads/main/bios"
 RETROARCH_DIR="$HOME/.var/app/org.libretro.RetroArch/config/retroarch/system"
 PCSX2_DIR="$HOME/.config/PCSX2/bios"
 RYU_FIRMWARE_DIR="$HOME/.var/app/io.github.ryubing.Ryujinx/config/Ryujinx/firmware"
@@ -32,9 +31,8 @@ warn()  { echo -e "${YELLOW}[WARN]${RESET} $1"; }
 error() { echo -e "${RED}[ERROR]${RESET} $1"; exit 1; }
 
 #=============================================================================#
-#                               SANITY CHECKS                                 #
+# sanity checks
 #=============================================================================#
-
 log "Checking internet connectivity..."
 curl --silent --fail https://github.com >/dev/null \
     || error "Cannot reach GitHub."
@@ -46,9 +44,8 @@ done
 
 
 #=============================================================================#
-#                               HELPER FUNCS                                  #
+# helpers
 #=============================================================================#
-
 download() {
     local URL="$1"
     local DEST="$2"
@@ -59,9 +56,8 @@ download() {
 }
 
 #=============================================================================#
-#                                   MENU                                      #
+# menu
 #=============================================================================#
-
 show_menu() {
     echo
     echo -e "+---------------------------------------------------------+"
@@ -82,9 +78,8 @@ show_menu() {
 }
 
 #=============================================================================#
-#                               INSTALL LOGIC                                 #
+# install logic
 #=============================================================================#
-
 download_bios() {
     local console=$1
     local FBNEO="$RETROARCH_DIR/fbneo"
@@ -93,70 +88,70 @@ download_bios() {
     case "$console" in
         1)
             log "Installing Arcade BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/airlbios.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/awbios.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/bubsys.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/cchip.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/decocass.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/f355bios.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/f355dlx.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/hod2bios.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/isgsm.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/midssio.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/naomi.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/neogeo.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/nmk004.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/pgm.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/skns.zip "$FBNEO"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/ym2608.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/airlbios.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/awbios.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/bubsys.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/cchip.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/decocass.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/f355bios.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/f355dlx.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/hod2bios.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/isgsm.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/midssio.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/naomi.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/neogeo.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/nmk004.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/pgm.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/skns.zip "$FBNEO"
+            download $RETROBIOS/Arcade/Arcade/ym2608.zip "$FBNEO"
             mkdir -p "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/dc_boot.bin "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/dc_flash.bin "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/naomi_boot.bin "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/airlbios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/awbios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/f355bios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/f355dlx.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/hod2bios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/naomi.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/naomi2.zip "$DC"
+            download $RETROBIOS/Sega/Dreamcast/dc_boot.bin "$DC"
+            download $RETROBIOS/Sega/Dreamcast/dc_flash.bin "$DC"
+            download $RETROBIOS/Sega/Dreamcast/naomi_boot.bin "$DC"
+            download $RETROBIOS/Arcade/Arcade/airlbios.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/awbios.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/f355bios.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/f355dlx.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/hod2bios.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/naomi.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/naomi2.zip "$DC"
             log "Arcade BIOS files installed successfully."
             ;;
         2)
             log "Installing old school Nintendo BIOS files..."
             mkdir -p "$RETROARCH_DIR"
             log "Installing Super Nintendo BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/cx4.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp1.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp1.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp1b.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp1b.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp2.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp2.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp3.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp3.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp4.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/dsp4.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/st010.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/st010.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/st011.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/st011.program.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/st018.data.rom "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/SNES/st018.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/cx4.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp1.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp1.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp1b.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp1b.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp2.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp2.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp3.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp3.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp4.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/dsp4.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/st010.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/st010.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/st011.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/st011.program.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/st018.data.rom "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/SNES/st018.program.rom "$RETROARCH_DIR"
             log "Installing GameBoy BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/Game%20Boy/dmg_boot.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/Game%20Boy/gb_bios.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/Game%20Boy/dmg_boot.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/Game%20Boy/gb_bios.bin "$RETROARCH_DIR"
             log "Installing GameBoy Color BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/Game%20Boy%20Color/cgb_boot.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/Game%20Boy%20Color/gbc_bios.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/Game%20Boy%20Color/cgb_boot.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Nintendo/Game%20Boy%20Color/gbc_bios.bin "$RETROARCH_DIR"
             log "Old school Nintendo BIOS files installed successfully."
             ;;
         3)
             log "Installing Nintendo GameCube and Wii BIOS files..."
             mkdir -p "$RETROARCH_DIR"/dolphin-emu/
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/GameCube/gc-dvd-20020823.bin "$RETROARCH_DIR"/dolphin-emu/
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/GameCube/.variants/gc-ntsc-12.bin "$RETROARCH_DIR"/dolphin-emu/
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Nintendo/GameCube/.variants/gc-pal-12.bin "$RETROARCH_DIR"/dolphin-emu/
+            download $RETROBIOS/Nintendo/GameCube/gc-dvd-20020823.bin "$RETROARCH_DIR"/dolphin-emu/
+            download $RETROBIOS/Nintendo/GameCube/.variants/gc-ntsc-12.bin "$RETROARCH_DIR"/dolphin-emu/
+            download $RETROBIOS/Nintendo/GameCube/.variants/gc-pal-12.bin "$RETROARCH_DIR"/dolphin-emu/
             log "Nintendo GameCube and Wii BIOS files installed successfully."
             ;;
         4)
@@ -179,74 +174,74 @@ download_bios() {
             log "Installing old school SEGA BIOS files..."
             mkdir -p "$RETROARCH_DIR"
             log "Installing Game Gear BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Game%20Gear/bios.gg "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Game%20Gear/bios.gg "$RETROARCH_DIR"
             log "Installing Master System BIOS files..."
-            download "https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Master%20System/bios.sms" "$RETROARCH_DIR"
-            download "https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Master%20System/%5BBIOS%5D%20Sega%20Master%20System%20(Japan)%20(v2.1).sms" "$RETROARCH_DIR"
+            download "$RETROBIOS/Sega/Master%20System/bios.sms" "$RETROARCH_DIR"
+            download "$RETROBIOS/Sega/Master%20System/%5BBIOS%5D%20Sega%20Master%20System%20(Japan)%20(v2.1).sms" "$RETROARCH_DIR"
             mv "$RETROARCH_DIR/[BIOS] Sega Master System (Japan) (v2.1).sms" "$RETROARCH_DIR/bios_j.sms"
-            download "https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Master%20System/%5BBIOS%5D%20Sega%20Master%20System%20(USA,%20Europe)%20(v1.3).sms" "$RETROARCH_DIR"
+            download "$RETROBIOS/Sega/Master%20System/%5BBIOS%5D%20Sega%20Master%20System%20(USA,%20Europe)%20(v1.3).sms" "$RETROARCH_DIR"
             mv "$RETROARCH_DIR/[BIOS] Sega Master System (USA, Europe) (v1.3).sms" "$RETROARCH_DIR/bios_u.sms"
             ln -sf "$RETROARCH_DIR/bios_u.sms" "$RETROARCH_DIR/bios_e.sms"
             log "Installing Genesis / Megadrive BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20Drive/areplay.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20Drive/bios_MD.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20Drive/ggenie.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20Drive/rom.db "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20Drive/sk.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20Drive/sk2chip.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20Drive/areplay.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20Drive/bios_MD.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20Drive/ggenie.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20Drive/rom.db "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20Drive/sk.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20Drive/sk2chip.bin "$RETROARCH_DIR"
             log "Installing SegaCD / MegaCD BIOS files..."
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20CD/bios_CD_E.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20CD/bios_CD_J.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Mega%20CD/bios_CD_U.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20CD/bios_CD_E.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20CD/bios_CD_J.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Mega%20CD/bios_CD_U.bin "$RETROARCH_DIR"
             log "Old school SEGA BIOS files installed successfully."
             ;;
         6)
             log "Installing Sega Saturn BIOS files..."
             mkdir -p "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/hisaturn.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/mpr-17933.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/mpr-18100.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/mpr-18811-mx.ic1 "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/mpr-19367-mx.ic1 "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/hisaturn.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/mpr-17933.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/mpr-18100.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/mpr-18811-mx.ic1 "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/mpr-19367-mx.ic1 "$RETROARCH_DIR"
             download https://archive.org/download/retroarch_bios/saturn_bios.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/sega1003.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/sega_100.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/sega_100a.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/sega_101.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Saturn/vsaturn.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/sega1003.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/sega_100.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/sega_100a.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/sega_101.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sega/Saturn/vsaturn.bin "$RETROARCH_DIR"
             log "Sega Saturn BIOS files installed successfully."
             ;;
         7)
             log "Installing Sega Dreamcast BIOS files..."
             mkdir -p "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/dc_boot.bin "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/dc_flash.bin "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/f355bios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/f355dlx.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/naomi.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sega/Dreamcast/naomi_boot.bin "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/airlbios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/awbios.zip "$DC"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Arcade/Arcade/hod2bios.zip "$DC"
+            download $RETROBIOS/Sega/Dreamcast/dc_boot.bin "$DC"
+            download $RETROBIOS/Sega/Dreamcast/dc_flash.bin "$DC"
+            download $RETROBIOS/Sega/Dreamcast/f355bios.zip "$DC"
+            download $RETROBIOS/Sega/Dreamcast/f355dlx.zip "$DC"
+            download $RETROBIOS/Sega/Dreamcast/naomi.zip "$DC"
+            download $RETROBIOS/Sega/Dreamcast/naomi_boot.bin "$DC"
+            download $RETROBIOS/Arcade/Arcade/airlbios.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/awbios.zip "$DC"
+            download $RETROBIOS/Arcade/Arcade/hod2bios.zip "$DC"
             download https://github.com/archtaurus/RetroPieBIOS/raw/master/BIOS/DC/naomi2.zip "$DC"
             log "Sega Dreamcast BIOS files installed successfully."
             ;;
         8)
             log "Installing Sony Playstation 1 and PSP BIOS files..."
             mkdir -p "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation/scph5500.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation/scph5501.bin "$RETROARCH_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation/scph5502.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sony/PlayStation/scph5500.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sony/PlayStation/scph5501.bin "$RETROARCH_DIR"
+            download $RETROBIOS/Sony/PlayStation/scph5502.bin "$RETROARCH_DIR"
             download https://github.com/hrydgard/ppsspp/raw/refs/heads/master/assets/ppge_atlas.zim "$RETROARCH_DIR"
             log "Sony Playstation 1 and PSP BIOS files installed successfully."
             ;;
         9)
             log "Installing Sony Playstation 2 BIOS files..."
             mkdir -p "$PCSX2_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation%202/ps2-0250j-20100415.bin "$PCSX2_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation%202/ps2-0250e-20100415.bin "$PCSX2_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation%202/ps2-0230h-20080220.bin "$PCSX2_DIR"
-            download https://github.com/Abdess/retrobios/raw/refs/heads/main/bios/Sony/PlayStation%202/ps2-0230a-20080220.bin "$PCSX2_DIR"
+            download $RETROBIOS/Sony/PlayStation%202/ps2-0250j-20100415.bin "$PCSX2_DIR"
+            download $RETROBIOS/Sony/PlayStation%202/ps2-0250e-20100415.bin "$PCSX2_DIR"
+            download $RETROBIOS/Sony/PlayStation%202/ps2-0230h-20080220.bin "$PCSX2_DIR"
+            download $RETROBIOS/Sony/PlayStation%202/ps2-0230a-20080220.bin "$PCSX2_DIR"
             log "Sony Playstation 2 BIOS files installed successfully."
             ;;
         *)
@@ -257,7 +252,7 @@ download_bios() {
 }
 
 #=============================================================================#
-#                                   MAIN                                      #
+# main
 #=============================================================================#
 
 main() {
